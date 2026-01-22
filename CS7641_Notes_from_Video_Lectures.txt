@@ -1,0 +1,91 @@
+i. Welcome to CS7641: Machine Learning!
+
+===========================================================
+0 - ML is the ROX
+
+Definition of ML:
+- Computational statistics (not proving theorems)
+- Data+Analysis+Computation
+Generalization is the whole point of ML
+
+Three minicourses:
+- Supervised learning (i.e., function approximation)
+It's all about induction (not deduction)
+Inductive bias
+- Unsupervided learning (i.e., description)
+make a decision about a cluster
+labels
+- Reinforcement learning (play a game without knowing the rules)
+feedback comes several steps (sometimes)
+after the decision is made
+
+Note: all 3 may be considered as a form of optimization:
+- SL: labels data well
+- UL: cluster scores well
+- RL: behavior scores well
+All 3 come down to one thing: data - key in ML
+
+The course will teach:
+- how to think about data
+- how to think about algorithms
+- how to build artifacts that will learn it
+
+===========================================================
+SL 1 - Decision Trees
+Two types of Supervised Learning:
+- Classification: x -> label
+- Regression: x -> y (continuous values)
+
+Difference between Classification and Regression
+- the output (discrete vs continuous)
+
+Classification learning terms:
+- Instances (input)
+- Concept (function, or a notion)
+- Target concept (answer)
+- Hypothesis (class, function)
+- Sample (training set: inputs -> output)
+- Candidate (what one thinks might be the target concept, i.e. approximation function)
+- Testing set (i.e., inputs+outputs not used for learning)
+
+Example 1: to enter or not a restaurant
+Eatery: cuisine, atmosphere, crowded, type of date
+Representation: cost, hungry, raining outside
+
+Decision Tree = Representation + Algorithm
+Node: attribute -> value
+leaf=output
+How to choose one tree over another?
+
+Example 2: 15 questions (Michael Jackson)
+- pick the best attribute
+- ask a specific question
+- follow the answer path
+until one gets an answer
+
+Decision trees: expresiveness
+- A AND B: 2 splits, 3 leaves
+- A NOR B: 2 splits, 3 leaves
+- A XOR B: - A AND B: 3 splits, 4 leaves
+- NOR: linear size to the number of arguments
+- XOR (odd/even parity): exponential size to the number of arguments
+
+ID3 algorithm:
+- pick the best attribute (based on the information gain formula)
+- cretae child nodes, mark the leaves
+- iterate recursively
+
+Information gain formula
+Sum(p(v)*log(p(v)))
+
+ID3 Bias (inductive bias:
+- restriction bias (i.e., decision and not other function)
+- preference bias (good splits near the top + correct ovr incorrect + shorter tree)
+
+Other considerations:
+- continuous attributes: attributes may repeat on the path
+- when does it stop? no overfitting! use pruning or other techniques
+- regression: split by correlation
+
+
+
